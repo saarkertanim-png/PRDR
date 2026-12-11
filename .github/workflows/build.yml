@@ -7,6 +7,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Unpack project zip
+        run: |
+          Z=$(ls *.zip | head -1)
+          echo "Using $Z"
+          unzip -o -q "$Z" -d src
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -14,8 +19,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - run: gradle assembleRelease --no-daemon
+      - name: Build
+        run: gradle assembleRelease --no-daemon
+        working-directory: src/PRDR2
       - uses: actions/upload-artifact@v4
         with:
-          name: PRDR-Converter-APK
-          path: app/build/outputs/apk/release/*.apk
+          name: PRDR-Studio-APK
+          path: src/PRDR2/app/build/outputs/apk/release/*.apk
