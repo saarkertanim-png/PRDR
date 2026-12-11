@@ -1,0 +1,25 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.rdr2.prdrconverter'
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.rdr2.prdrconverter"
+        minSdk 29
+        targetSdk 34
+        versionCode 6
+        versionName "6.0"
+    }
+    signingConfigs {
+        release {
+            storeFile file('release.keystore')
+            storePassword 'prdr1234'
+            keyAlias 'prdr'
+            keyPassword 'prdr1234'
+        }
+    }
+    buildTypes { release { minifyEnabled false; signingConfig signingConfigs.release } }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
